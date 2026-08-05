@@ -1,0 +1,49 @@
+# Outputs & run artifacts — never commit real results
+outputs*/
+Consolidated_Excel/
+Group_Plots/
+Individual_Plots/
+Overlay_PETHs/
+PostAR_Shuttling/
+Trial_History_*/
+*.log
+cache/
+*.pkl
+# ...except the one sanitized reference log kept for regression testing
+!tests/expected_outputs/*.log
+# ...except the synthetic reviewer test-data cache (fabricated, not real data)
+!test_data/cache/
+!test_data/cache/*.pkl
+
+# Data — never commit real TDT tanks or lab data
+data/
+*.tank
+*.tev
+*.tsq
+*.tbk
+*.tdx
+# ...except the empty placeholder .tev files in the synthetic test data
+# (0-byte markers only — FolderScanner just checks the filename exists,
+# never reads TDT binary content; no real tank data here)
+!test_data/experiment/**/*.tev
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

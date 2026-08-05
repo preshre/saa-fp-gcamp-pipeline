@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript (details to be added upon publication)."
+title: "SAA Fiber Photometry Analysis Pipeline"
+type: software
+authors:
+  - name: "Shrestha Lab, Stony Brook University"
+repository-code: "https://github.com/preshre/saa-fp-gcamp-pipeline"

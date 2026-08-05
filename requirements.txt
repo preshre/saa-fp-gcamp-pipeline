@@ -1,0 +1,16 @@
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tdt>=0.7.0
+openpyxl>=3.1.0
+xlsxwriter>=3.1.0
+pyyaml>=6.0
+scikit-learn>=1.3.0
+# Needed by saa_analysis.processing.future.trial_history_pca (PCA, StandardScaler)
+# — this dependency existed in the original code but was missing here, which
+# would have crashed a fresh install the first time that module ran.
+
+# tqdm was listed originally but nothing in the codebase imports it —
+# left out here; add it back if you wire in a progress bar.

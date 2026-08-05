@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saa-fp-gcamp-pipeline"
+version = "1.0.0"
+description = "Fiber photometry (GCaMP) analysis pipeline for SAA (Signaled Active Avoidance) experiments"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "Shrestha Lab, Stony Brook University" },
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "tdt>=0.7.0",
+    "openpyxl>=3.1.0",
+    "xlsxwriter>=3.1.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["saa_analysis*"]

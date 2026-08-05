@@ -1,0 +1,73 @@
+# SAA Fiber Photometry Analysis Configuration
+
+# Signal parameters
+signal:
+  gcamp_stream: "_465A"
+  control_stream: "_405A"
+
+# Preprocessing
+preprocessing:
+  lowpass_filter_hz: 4
+  savgol_window: 5000
+  deflection_removal: true
+
+# Trial classification
+trial_classification:
+  cs_duration_threshold_sec: 14.9  # >= this = failed, < this = successful
+
+# Time windows (seconds)
+time_windows:
+  failed_trials:
+    pre_cs: [-15, 0]
+    cs: [0, 15]
+    post_cs: [0, 15]  # Relative to CS offset (15s after CS onset)
+  
+  successful_cs_anchored:
+    pre_cs: [-15, 0]
+    cs: [0, 5]  # ONLY first 5 seconds for PETH visualization
+  
+  successful_ar_anchored:
+    pre_ar: [-5, 0]
+    post_ar: [0, 15]
+
+# Sub-epoch definitions for Excel outputs (all in 5s intervals)
+sub_epochs:
+  duration_sec: 5
+
+# Output settings
+output:
+  create_individual_plots: true
+  create_group_plots: true
+  create_consolidated_excel: true
+  plot_formats: ['png', 'pdf']
+  
+# Plotting style (matching existing PTC code)
+plotting:
+  colors:
+    cs_marker: '#BB1F1F'       # Red
+    us_marker: '#040404'        # Black
+    cs_highlight: '#FBF887'     # Yellow
+    mean_line: 'black'
+  heatmap:
+    colormap: 'RdBu_r'
+    marker_color: 'white'
+  
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+
+# TDT epoc names
+epoc_names:
+  cs: "CS__"
+  shock: "Shck"
+  camera: "Cam1"
+  port_a: "PrtA"
+  port_b: "PrtB"
+
+# Validation
+validation:
+  check_excel_timestamps: true
+  timestamp_tolerance_sec: 0.5  # Max acceptable difference
+  error_on_missing_tanks: true
+  warn_on_extra_tanks: true
